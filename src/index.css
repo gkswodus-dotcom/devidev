@@ -1,0 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Nanum Myeongjo", "Noto Sans KR", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Nanum Myeongjo", system-ui, sans-serif;
+
+  --color-blue-dust: #0ea5e9;
+  --color-villain-red: #dc2626;
+  --color-tech-dark: #0a0a0a;
+  --color-tech-panel: #141414;
+}
+
+@layer utilities {
+  .text-glow {
+    text-shadow: 0 0 10px var(--color-blue-dust), 0 0 20px var(--color-blue-dust);
+  }
+  .text-glow-red {
+    text-shadow: 0 0 10px var(--color-villain-red), 0 0 20px var(--color-villain-red);
+  }
+  .clip-angled {
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  }
+  .clip-angled-br {
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
+  }
+  .clip-bang {
+    clip-path: polygon(50% 0%, 65% 22%, 93% 8%, 73% 36%, 100% 50%, 75% 63%, 90% 92%, 60% 75%, 50% 100%, 38% 75%, 8% 90%, 25% 62%, 0% 50%, 25% 35%, 5% 10%, 35% 22%);
+  }
+}
+
+body {
+  background-color: var(--color-tech-dark);
+  color: #d4d4d4;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Dark cinematic grid */
+.bg-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  background-position: center top;
+  background-color: #050505;
+}
+
+/* CRT Scanline effect for hacking intro */
+.crt::before {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  z-index: 2;
+  background-size: 100% 2px, 3px 100%;
+  pointer-events: none;
+}

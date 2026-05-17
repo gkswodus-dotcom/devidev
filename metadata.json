@@ -1,0 +1,6 @@
+{
+  "name": "디바이드 시티 (Divide City)",
+  "description": "블루더스트 메타휴먼 코믹북 스타일 웹진",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
